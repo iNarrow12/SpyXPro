@@ -23,8 +23,8 @@ No separate Android signaling protocol exists. This keeps Android and web client
 
 | Item | Value |
 | --- | --- |
-| API base URL | `https://turn-worker.inarrow12.workers.dev/api/v1` (from `cloudflare.workerUrl` in `cred.json`; the launcher also builds `VITE_API_BASE_URL`) |
-| TURN endpoint | `https://turn-worker.inarrow12.workers.dev/turn-credentials` |
+| API base URL | `https://turn-worker.your-subdomain.workers.dev/api/v1` (from `cloudflare.workerUrl` in `cred.json`; the launcher also builds `VITE_API_BASE_URL`) |
+| TURN endpoint | `https://turn-worker.your-subdomain.workers.dev/turn-credentials` |
 | Firebase project ID | `webrtc-zoom` |
 | Firestore database | `(default)` |
 | Firestore project settings | Standard Firebase Android app config (`google-services.json`) |
@@ -219,8 +219,8 @@ Joined response:
     "participantsPath": "rooms/abcd1234efgh/participants",
     "signalsPath": "rooms/abcd1234efgh/signals",
     "messagesPath": "rooms/abcd1234efgh/messages",
-    "iceServersEndpoint": "https://turn-worker.inarrow12.workers.dev/turn-credentials",
-    "apiBaseUrl": "https://turn-worker.inarrow12.workers.dev/api/v1"
+    "iceServersEndpoint": "https://turn-worker.your-subdomain.workers.dev/turn-credentials",
+    "apiBaseUrl": "https://turn-worker.your-subdomain.workers.dev/api/v1"
   }
 }
 ```
@@ -412,7 +412,7 @@ Screen sharing is web-only. Android does not need to signal screen sharing; the 
 Before creating peer connections, call the existing TURN endpoint with the same Firebase ID token:
 
 ```http
-GET https://turn-worker.inarrow12.workers.dev/turn-credentials
+GET https://turn-worker.your-subdomain.workers.dev/turn-credentials
 Authorization: Bearer <firebase_id_token>
 ```
 
@@ -491,7 +491,7 @@ import org.json.JSONObject
 class ApiException(val status: Int, val code: String, message: String) : Exception(message)
 
 class MeetingApi(
-    private val baseUrl: String = "https://turn-worker.inarrow12.workers.dev/api/v1"
+    private val baseUrl: String = "https://turn-worker.your-subdomain.workers.dev/api/v1"
 ) {
     private val http = OkHttpClient()
 
@@ -721,8 +721,8 @@ suspend fun reconnectLoop(api: MeetingApi, roomId: String, hostUid: String) {
    - Worker secrets: `TURN_KEY_ID`, `TURN_KEY_SECRET`, `SEED_TOKEN`, and `FIREBASE_SERVICE_ACCOUNT` (uploaded through stdin; never printed or stored in state or config).
    - Firebase Hosting build with `VITE_API_BASE_URL=<workerUrl>/api/v1` and `VITE_TURN_CONFIG_URL=<workerUrl>/turn-credentials`, plus `firestore.rules`.
    The launcher now **requires** `firebase.serviceAccountFile`; deployment fails before any live change if it is empty or invalid, because the new web client and rules need the room API.
-4. The Worker is reachable at `https://turn-worker.inarrow12.workers.dev`. Verify:
-   - `GET https://turn-worker.inarrow12.workers.dev/health` returns `{"ok": true}`.
+4. The Worker is reachable at `https://turn-worker.your-subdomain.workers.dev`. Verify:
+   - `GET https://turn-worker.your-subdomain.workers.dev/health` returns `{"ok": true}`.
    - `GET .../api/v1/rooms/active` without a token returns HTTP 401 `UNAUTHENTICATED`.
    - With a signed-in user's Firebase ID token, the same request returns HTTP 200 with `rooms`.
 5. Deploying the Worker code, the `FIREBASE_SERVICE_ACCOUNT` secret, the new web build, and `firestore.rules` must happen together. The old deployed web build uses direct Firestore room writes, which the new rules deny; the new web build uses the API, which needs the Worker secret. The launcher handles this as one deployment.
