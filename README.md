@@ -15,7 +15,7 @@
 
 </div>
 
-**Real-time video and audio meeting app for situations where you cannot talk out loud. Built for security teams using an invisible covert earpiece and a camera for live communication.**
+**Real-time video and audio meeting app for situations where you cannot talk out loud. Built for security teams using an invisible covert earpiece and a camera for live communication.used to cheat in exams**
 
 ---
 
