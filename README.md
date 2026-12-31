@@ -47,7 +47,7 @@ Full demo of SPYXPRO in action (local file — click the poster to play):
 
 <div align="center">
 
-<a href="img/video.mp4"><img src="img/video.mp4" alt="Watch the SPYXPRO demo video" width="720"></a>
+<a href="img/video.mp4"><img src="img/video.gif" alt="Watch the SPYXPRO demo video" width="720"></a>
 
 </div>
 
