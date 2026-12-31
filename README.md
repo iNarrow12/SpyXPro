@@ -1,10 +1,47 @@
-# Firebase Video Meetings
+<div align="center">
+
+<img src="img/banner.png" alt="SpyXPro banner" width="720">
+
+# SpyXPro
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20Hosting-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![WebRTC](https://img.shields.io/badge/WebRTC-peer--to--peer-6b5cf6?logo=webrtc&logoColor=white)](https://developer.mozilla.org/en-US/docs/WebRTC_API)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-TypeScript-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+
+</div>
+
+**Real-time video and audio meeting app for situations where you cannot talk out loud. Built for security teams using an invisible covert earpiece and a camera for live communication.**
+
+---
+
 
 A real-time video and audio meeting app for situations where you cannot talk out loud. It is built for security teams using an invisible covert earpiece and a camera for live communication. It uses Firebase Authentication for sign-in, Cloud Firestore for rooms, presence, WebRTC signaling, and chat, Firebase Hosting for the web app, and WebRTC for live audio, video, and screen sharing. A Python Cloudflare Worker rotates and serves Cloudflare TURN credentials.
 
 Scope: a simple WebRTC mesh for one-to-one and small calls, up to 8 participants per room (enforced in code and Firestore rules). Every participant connects to every other participant. TURN helps with restrictive NATs and firewalls, but it does not make a mesh scalable. Large meetings need an SFU, which is not included.
 
 There is also an Android streaming backend API for a join-only Android client. See [docs/ANDROID_API.md](docs/ANDROID_API.md) for endpoints, schemas, error codes, and test steps. The Android app itself is not in this repo.
+
+## Table of contents
+
+- [Features](#features)
+- [Deployment status](#deployment-status-webrtc-zoom)
+- [How it works](#how-it-works)
+- [Project structure](#project-structure)
+- [Firestore data model and Security Rules](#firestore-data-model-and-security-rules)
+- [Web UI (SpyXPro)](#web-ui-spyxpro)
+- [Local development](#local-development)
+- [Configuration values](#configuration-values)
+- [One-command deployment](#one-command-deployment)
+- [Android streaming backend API](#android-streaming-backend-api)
+- [TURN credential rotation, expiry, and refresh](#turn-credential-rotation-expiry-and-refresh)
+- [Costs and quotas](#costs-and-quotas)
+- [WebRTC notes and limits](#webrtc-notes-and-limits)
+- [Security checklist](#security-checklist)
+- [Testing summary](#testing-summary)
+
+---
 
 ## Features
 
