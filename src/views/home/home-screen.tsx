@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   History,
+  CalendarPlus,
   Home,
   LogOut,
   Moon,
@@ -114,6 +115,7 @@ export function HomeScreen() {
 
   const railItems: RailItem[] = [
     { id: "home", label: "Home", icon: <Home size={21} strokeWidth={1.6} /> },
+    { id: "new", label: "New meeting", icon: <CalendarPlus size={21} strokeWidth={1.6} /> },
     { id: "rooms", label: "My rooms", icon: <Video size={21} strokeWidth={1.6} /> },
     { id: "live", label: "Live rooms", icon: <Radio size={21} strokeWidth={1.6} /> },
     { id: "history", label: "History", icon: <History size={21} strokeWidth={1.6} /> },
