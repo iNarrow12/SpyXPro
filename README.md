@@ -1,6 +1,6 @@
 # Firebase Video Meetings
 
-A small Zoom-style video meeting app. It uses Firebase Authentication for sign-in, Cloud Firestore for rooms, presence, WebRTC signaling, and chat, Firebase Hosting for the web app, and WebRTC for live audio, video, and screen sharing. A Python Cloudflare Worker rotates and serves Cloudflare TURN credentials.
+A real-time video and audio meeting app for situations where you cannot talk out loud. It is built for security teams using an invisible covert earpiece and a camera for live communication. It uses Firebase Authentication for sign-in, Cloud Firestore for rooms, presence, WebRTC signaling, and chat, Firebase Hosting for the web app, and WebRTC for live audio, video, and screen sharing. A Python Cloudflare Worker rotates and serves Cloudflare TURN credentials.
 
 Scope: a simple WebRTC mesh for one-to-one and small calls, up to 8 participants per room (enforced in code and Firestore rules). Every participant connects to every other participant. TURN helps with restrictive NATs and firewalls, but it does not make a mesh scalable. Large meetings need an SFU, which is not included.
 
