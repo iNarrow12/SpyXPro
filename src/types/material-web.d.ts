@@ -40,6 +40,7 @@ type MdSelectElementProps = MdElementProps & {
 type MdSelectOptionElementProps = MdElementProps & {
   value?: string;
   headline?: string;
+  selected?: boolean;
 };
 
 declare module "react" {

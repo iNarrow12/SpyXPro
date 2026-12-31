@@ -152,6 +152,7 @@ export function MdSelect<T extends string>({
             key={option.value}
             value={option.value}
             headline={option.label}
+            selected={option.value === value}
           />
         ))}
       </md-filled-select>
