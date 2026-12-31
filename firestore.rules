@@ -1,0 +1,159 @@
+rules_version = '2';
+
+// Firestore Security Rules for Firebase Video Meetings (web + Android streamers).
+//
+// The Worker backend (Firebase Admin path) is the server authority for room
+// creation, permanent names, passwords, lock/approval, host
+// controls, and disconnect timeouts. Clients cannot create or change rooms.
+//
+// Existing signaling contract (unchanged paths and field names):
+//   rooms/{roomId}                            { title, createdBy, createdAt, memberIds[], ...settings }
+//   rooms/{roomId}/participants/{uid}         { uid, displayName, role, clientType, status, joinedAt, ... }
+//   rooms/{roomId}/signals/{signalId}         { from, to, type, sdp? | candidate?, createdAt }
+//   rooms/{roomId}/messages/{messageId}       { uid, displayName, text, createdAt }
+//
+// Backend-only collections: roomSecrets/{roomId}, permanentNames/{nameKey}.
+// Clients have no access to them.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function validRoomId(roomId) {
+      return roomId.matches('^[A-Za-z0-9_-]{4,64}$');
+    }
+
+    function roomPath(roomId) {
+      return /databases/$(database)/documents/rooms/$(roomId);
+    }
+
+    function roomData(roomId) {
+      return get(roomPath(roomId)).data;
+    }
+
+    function isMember(roomId) {
+      return signedIn()
+        && validRoomId(roomId)
+        && request.auth.uid in roomData(roomId).memberIds;
+    }
+
+    function roomOpen(roomId) {
+      let room = roomData(roomId);
+      return !room.keys().hasAny(['status'])
+          || room.status == 'active';
+    }
+
+    function cleanName(name) {
+      return name is string && name.size() > 0 && name.size() <= 80;
+    }
+
+    // Rooms are created and changed only by the Worker backend.
+    // Ended and cancelled rooms are not readable by clients, even if a stale
+    // memberIds entry exists.
+    match /rooms/{roomId} {
+      allow read: if signedIn()
+        && validRoomId(roomId)
+        && request.auth.uid in resource.data.memberIds
+        && (!resource.data.keys().hasAny(['status']) || resource.data.status == 'active');
+
+      allow create, update, delete: if false;
+
+      // Live signal documents (offers, answers, ICE candidates).
+
+      match /signals/{signalId} {
+        function validSignal() {
+          let data = request.resource.data;
+          return cleanName(data.from)
+            && cleanName(data.to)
+            && data.from == request.auth.uid
+            && data.to != request.auth.uid
+            && data.to in roomData(roomId).memberIds
+            && data.type in ['offer', 'answer', 'candidate']
+            && data.createdAt == request.time
+            && (
+              (data.type == 'offer' && data.keys().hasOnly(['from', 'to', 'type', 'sdp', 'createdAt'])
+                && data.sdp is string && data.sdp.size() > 0 && data.sdp.size() <= 30000)
+              || (data.type == 'answer' && data.keys().hasOnly(['from', 'to', 'type', 'sdp', 'createdAt'])
+                && data.sdp is string && data.sdp.size() > 0 && data.sdp.size() <= 30000)
+              || (data.type == 'candidate' && data.keys().hasOnly(['from', 'to', 'type', 'candidate', 'createdAt'])
+                && data.candidate is string && data.candidate.size() > 0 && data.candidate.size() <= 2000)
+            );
+        }
+
+        // Only the recipient can list signals, and only with a query that is
+        // constrained by where('to', '==', request.auth.uid).
+        allow get: if isMember(roomId) && roomOpen(roomId)
+          && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+
+        allow list: if isMember(roomId) && roomOpen(roomId)
+          && resource.data.to == request.auth.uid;
+
+        allow create: if signedIn() && isMember(roomId) && roomOpen(roomId) && validSignal();
+
+        allow delete: if isMember(roomId) && roomOpen(roomId)
+          && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+
+        allow update: if false;
+      }
+
+      // Participant presence. The Worker creates and activates participant
+      // documents. Clients may only update their own media flags and heartbeat.
+
+      match /participants/{uid} {
+        // A user can always read their own participant document (so a removed
+        // or disconnected user sees the status change). The roster is for
+        // active members only.
+        allow get: if signedIn() && request.auth.uid == uid;
+        allow list: if isMember(roomId) && roomOpen(roomId);
+
+        allow create: if false;
+
+        allow update: if signedIn()
+          && request.auth.uid == uid
+          && isMember(roomId)
+          && roomOpen(roomId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+            ['cameraOn', 'micOn', 'screenSharing', 'updatedAt', 'lastSeenAt']
+          )
+          && request.resource.data.cameraOn is bool
+          && request.resource.data.micOn is bool
+          && request.resource.data.screenSharing is bool
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.lastSeenAt == request.time;
+
+        allow delete: if signedIn()
+          && request.auth.uid == uid
+          && isMember(roomId)
+          && roomOpen(roomId);
+      }
+
+      // Room-scoped live chat. Messages are create-only for active members.
+
+      match /messages/{messageId} {
+        allow get, list: if isMember(roomId) && roomOpen(roomId);
+
+        allow create: if signedIn()
+          && isMember(roomId)
+          && roomOpen(roomId)
+          && request.resource.data.keys().hasOnly(['uid', 'displayName', 'text', 'createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && cleanName(request.resource.data.displayName)
+          && request.resource.data.text is string
+          && request.resource.data.text.trim().size() > 0
+          && request.resource.data.text.size() <= 2000
+          && request.resource.data.createdAt == request.time;
+
+        allow update, delete: if false;
+      }
+    }
+
+    // Backend-only collections (Worker admin access bypasses these rules).
+    // Deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

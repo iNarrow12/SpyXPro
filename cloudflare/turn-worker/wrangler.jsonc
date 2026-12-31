@@ -1,0 +1,29 @@
+{
+  "name": "turn-worker",
+  "main": "src/main.py",
+  "compatibility_date": "2026-12-22",
+  "compatibility_flags": [
+    "python_workers"
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "FIREBASE_PROJECT_ID": "your-firebase-project-id",
+    "WORKER_URL": "https://turn-worker.your-subdomain.workers.dev",
+    "ALLOWED_ORIGINS": "https://your-firebase-project-id.web.app,https://your-firebase-project-id.firebaseapp.com,http://localhost:5173,http://127.0.0.1:5173"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "TURN_KV",
+      "id": "your-kv-namespace-id"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "0 3 * * *",
+      "* * * * *"
+    ]
+  }
+}

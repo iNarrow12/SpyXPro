@@ -1,0 +1,353 @@
+/* ==================================================================
+   Zoom Workplace shell — top bar, icon rail, home screen
+   ================================================================== */
+.zp {
+  color: var(--text);
+}
+
+/* ---------- top bar ---------- */
+.z-topbar {
+  height: 62px; flex: none; display: flex; align-items: center; gap: 6px;
+  padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+  position: relative; z-index: 40;
+}
+.z-brand { border: none; background: transparent; cursor: pointer; padding: 4px 6px; border-radius: 8px; flex: none; }
+.z-brand:hover { background: var(--surface-2); }
+.z-wordmark {
+  font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: #0b5cff;
+  line-height: 1; display: block; transform: translateY(-1px);
+}
+.z-vr { width: 1px; height: 20px; background: var(--border-strong); margin: 0 5px; flex: none; }
+.z-product { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin-right: 8px; white-space: nowrap; color: var(--text); }
+.z-top-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; }
+.z-nav-arrow {
+  width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
+  color: var(--text-2); background: transparent; border: none; cursor: pointer; flex: none;
+}
+.z-nav-arrow:hover { background: var(--surface-2); color: var(--text); }
+.z-spin { animation: zspin 0.7s linear infinite; }
+@keyframes zspin { to { transform: rotate(360deg); } }
+.z-search {
+  display: flex; align-items: center; gap: 8px; width: min(312px, 42vw); height: 30px;
+  padding: 0 12px; border-radius: 10px; background: var(--surface-2); color: var(--text-3);
+  cursor: text; flex: none; margin-left: 4px;
+}
+.z-search:focus-within { outline: 2px solid var(--brand); outline-offset: 1px; background: var(--surface); }
+.z-search input {
+  flex: 1; min-width: 0; border: none; background: transparent; outline: none;
+  font-size: 13.5px; color: var(--text); font-family: inherit;
+}
+.z-search input::placeholder { color: var(--text-3); }
+.z-search-clear {
+  display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px;
+  border: none; background: transparent; color: var(--text-3); cursor: pointer; flex: none;
+}
+.z-search-clear:hover { background: var(--surface-3); color: var(--text); }
+.z-top-right { display: flex; align-items: center; gap: 8px; flex: none; }
+.z-theme-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 999px; flex: none;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-2); cursor: pointer;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.z-theme-btn:hover { background: var(--surface-3); color: var(--text); border-color: var(--border-strong); }
+.z-theme-btn:active { transform: scale(0.94); }
+.z-pill {
+  height: 32px; padding: 0 14px; border-radius: 8px; font-size: 13.5px; font-weight: 500;
+  border: none; cursor: pointer; white-space: nowrap; font-family: inherit;
+  display: inline-flex; align-items: center;
+}
+.z-pill.light { background: var(--blue-container); color: var(--on-blue-container); }
+.z-pill.light:hover { background: var(--blue-container-hover); }
+.z-pill.solid { background: var(--brand); color: #fff; }
+.z-pill.solid:hover { filter: brightness(0.94); }
+.z-icon-btn {
+  width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
+  color: var(--text-2); background: transparent; border: none; cursor: pointer; flex: none;
+}
+.z-icon-btn:hover { background: var(--surface-2); color: var(--text); }
+.z-icon-btn.sm { width: 28px; height: 28px; }
+.z-avatar-wrap { position: relative; }
+.z-avatar-btn {
+  position: relative; border: none; background: transparent; padding: 0;
+  cursor: pointer; border-radius: 999px; flex: none; display: block; line-height: 0;
+}
+.z-presence {
+  position: absolute; right: -1px; top: -1px; width: 11px; height: 11px;
+  border-radius: 999px; background: var(--green); border: 2px solid var(--surface);
+}
+
+/* ---------- shell — gray canvas + rounded content sheet (Zoom inset look) ----------
+   The strip below the top bar is rail gray; the page content sits on it as a
+   white sheet with all four corners rounded, so the gray shows through the
+   corner notches — the exact corner treatment from the Zoom Workplace ref. */
+.z-shell { background: var(--sidebar-bg); }
+.z-content {
+  flex: 1; min-width: 0; overflow-y: auto;
+  background: var(--bg);
+  border-radius: 14px;
+  margin: 0 10px 10px 0;
+  box-shadow: 0 1px 3px rgba(35, 51, 61, 0.05), 0 10px 28px rgba(35, 51, 61, 0.08);
+  scrollbar-width: none; /* hidden scrollbar — tab still scrolls normally */
+}
+.z-content::-webkit-scrollbar { display: none; }
+:root[data-theme="dark"] .z-content {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- icon rail — measured off Zoom's #headerTabs ----------
+   flex 0 0 80px, width 80px, full column height, 0 4px padding. */
+.z-rail {
+  flex: 0 0 80px; width: 80px; background: var(--sidebar-bg); display: flex; flex-direction: column;
+  height: 100%; padding: 0 4px 12px;
+}
+.z-rail-scroll {
+  flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
+  display: flex; flex-direction: column; gap: 10px; padding: 8px 4px 10px;
+}
+.z-rail-scroll::-webkit-scrollbar { display: none; }
+.z-rail-item {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px 4px 9px; border-radius: 12px; border: 1px solid transparent;
+  background: transparent; color: var(--text-2); cursor: pointer; font-family: inherit;
+  width: 100%; flex: none;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.z-rail-item:hover { background: var(--surface-3); color: var(--text); }
+.z-rail-item.active {
+  background: var(--surface); border-color: transparent; color: var(--text);
+  box-shadow: 0 1px 4px rgba(35, 51, 61, 0.14), 0 0 0 1px rgba(35, 51, 61, 0.04);
+}
+/* dark rail: the white-pill read is too subtle — active lights up like hover */
+:root[data-theme="dark"] .z-rail-item.active {
+  background: var(--surface-3);
+  box-shadow: none;
+}
+.z-rail-label {
+  font-size: 11.5px; line-height: 1.2; text-align: center; max-width: 66px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.z-rail-item.settings { flex: none; margin: 8px 4px 0; width: auto; }
+
+/* ---------- popovers / menus ---------- */
+.z-scrim { position: fixed; inset: 0; z-index: 50; background: transparent; border: none; }
+.z-pop {
+  position: absolute; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(22, 25, 29, 0.16); padding: 6px; min-width: 224px; z-index: 60;
+}
+.z-pop.right { top: calc(100% + 8px); right: 0; }
+.z-pop.tile { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.z-pop-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px;
+  font-size: 13.5px; color: var(--text); background: transparent; border: none;
+  border-radius: 8px; cursor: pointer; font-family: inherit; text-align: left; white-space: nowrap;
+}
+.z-pop-item:hover { background: var(--surface-2); }
+.z-pop-item.danger { color: var(--red); }
+.z-pop-head {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--border); margin-bottom: 4px;
+}
+
+/* ---------- home screen ---------- */
+.zhome { max-width: 656px; margin: 0 auto; padding: 70px 16px 60px; }
+.zhome-hero { text-align: center; margin-bottom: 18px; }
+.zhome-clock {
+  font-size: 40px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.05;
+  color: var(--text); font-variant-numeric: tabular-nums;
+}
+.zhome-date { margin-top: 12px; font-size: 16px; color: var(--text-3); font-weight: 400; }
+.zhome-actions { display: flex; justify-content: center; gap: 50px; margin-bottom: 26px; }
+.zhome-action-wrap {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: 50px; flex: none;
+}
+.z-tile {
+  width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center;
+  border: none; cursor: pointer; color: #fff; flex: none;
+  transition: transform 0.15s var(--ease), filter 0.15s;
+}
+.z-tile:hover { filter: brightness(0.94); }
+.z-tile:active { transform: scale(0.96); }
+.z-tile-orange { background: #ff742e; }
+.z-tile-blue { background: var(--brand); }
+.zhome-action-label {
+  display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 500;
+  color: var(--text); background: transparent; border: none; cursor: pointer;
+  padding: 2px 7px; border-radius: 6px; font-family: inherit;
+  white-space: nowrap;
+}
+.zhome-action-label:hover { background: var(--surface-2); }
+.zhome-action-label.plain { cursor: default; }
+.zhome-action-label.plain:hover { background: transparent; }
+.zhome-cards { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.z-card {
+  display: flex; align-items: center; gap: 10px; width: 196px; height: 52px; padding: 0 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; font-family: inherit;
+}
+.z-card:hover { border-color: var(--border-strong); box-shadow: var(--card-shadow); }
+.z-card-ic {
+  width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; flex: none;
+}
+.z-rec-dot { width: 13px; height: 13px; border-radius: 999px; background: #da1639; box-shadow: 0 0 0 3.5px rgba(218, 22, 57, 0.18); }
+
+/* schedule panel */
+.z-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; }
+.z-panel-head {
+  display: flex; align-items: center; height: 50px; padding: 0 10px;
+  border-bottom: 1px solid var(--border); position: relative;
+}
+.z-panel-title {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 4px; font-size: 14.5px; font-weight: 600;
+  color: var(--text); background: transparent; border: none; cursor: pointer;
+  padding: 6px 10px; border-radius: 8px; font-family: inherit; white-space: nowrap;
+}
+.z-panel-title:hover { background: var(--surface-2); }
+.z-panel-toolbar {
+  display: flex; align-items: center; gap: 4px; height: 46px; padding: 0 10px;
+  border-bottom: 1px solid var(--border); position: relative;
+}
+.z-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 13px;
+  font-weight: 500; color: var(--text); cursor: pointer; font-family: inherit; margin-right: 6px; flex: none;
+}
+.z-chip:hover { background: var(--surface-2); }
+.z-panel-body { padding: 14px; min-height: 296px; }
+.z-event {
+  display: block; width: 100%; text-align: left; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+  cursor: pointer; font-family: inherit;
+}
+.z-event:hover { border-color: var(--border-strong); box-shadow: var(--card-shadow); }
+.z-event .live-dot { margin-right: 5px; }
+.z-event-title { display: block; font-size: 14.5px; font-weight: 600; color: var(--text); }
+.z-event-meta {
+  display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--text-3); margin-top: 5px;
+}
+.z-event-line { display: block; font-size: 13px; color: var(--text-3); margin-top: 3px; }
+
+/* ---------- join dialog ---------- */
+.z-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(22, 25, 29, 0.5); z-index: 80;
+  display: grid; place-items: center; padding: 20px;
+}
+.z-modal {
+  width: min(400px, 100%); background: var(--surface); border-radius: 18px; padding: 22px 22px 20px;
+  box-shadow: 0 24px 64px rgba(22, 25, 29, 0.3);
+}
+.z-input {
+  width: 100%; height: 42px; border-radius: 12px; border: 1px solid var(--border-strong);
+  padding: 0 12px; font-size: 14px; color: var(--text); outline: none; font-family: inherit;
+  background: var(--surface);
+}
+.z-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--ring); }
+.z-input-error, .z-input-error:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(195, 31, 62, 0.12); }
+.z-input-err { color: var(--red); font-size: 12.5px; margin-top: 6px; }
+.z-btn {
+  height: 36px; padding: 0 16px; border-radius: 10px; font-size: 13.5px; font-weight: 500;
+  cursor: pointer; border: none; font-family: inherit;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.z-btn.primary { background: var(--brand); color: #fff; }
+.z-btn.primary:hover { filter: brightness(0.94); }
+.z-btn.primary:disabled { opacity: 0.45; cursor: default; }
+.z-btn.ghost { background: transparent; color: var(--text-2); }
+.z-btn.ghost:hover { background: var(--surface-2); color: var(--text); }
+.z-muted { color: var(--text-3); }
+
+@media (max-width: 640px) {
+  .zhome-clock { font-size: 34px; }
+  .zhome-actions { gap: 12px; }
+  .zhome-action-wrap { width: 64px; }
+  .zhome-action-label { font-size: 11px; white-space: normal; max-width: 74px; text-align: center; line-height: 1.2; }
+  .zhome { padding-top: 40px; }
+}
+
+/* ==================================================================
+   Sharp room glyphs — layered icons for My rooms / Live rooms
+   ================================================================== */
+.z-glyph {
+  position: relative; width: 44px; height: 44px; border-radius: 14px; flex: none;
+  display: grid; place-items: center;
+  transition: transform 0.18s var(--ease);
+}
+.m3-row-card:hover .z-glyph,
+.m3-list > *:hover .z-glyph { transform: scale(1.05); }
+.z-glyph-live {
+  background: linear-gradient(135deg, rgba(26, 127, 75, 0.18), rgba(26, 127, 75, 0.05));
+  border: 1px solid rgba(26, 127, 75, 0.32);
+  color: var(--green);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.z-glyph-idle {
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-3);
+}
+.z-glyph-dot {
+  position: absolute; top: 5px; right: 5px; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--green);
+  box-shadow: 0 0 0 2px var(--surface);
+  animation: livePulse 2s ease infinite;
+}
+.z-glyph-corner {
+  position: absolute; top: -6px; right: -6px; width: 17px; height: 17px;
+  border-radius: 50%; background: var(--surface-3);
+  border: 1px solid var(--border);
+  display: grid; place-items: center; color: var(--text-3);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* LIVE pill with equalizer heartbeat */
+.z-live-chip {
+  display: inline-flex; align-items: center; gap: 5px; flex: none;
+  height: 19px; padding: 0 7px; border-radius: 999px;
+  background: rgba(195, 31, 62, 0.12); color: var(--red);
+  border: 1px solid rgba(195, 31, 62, 0.30);
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; line-height: 1;
+}
+.z-eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 9px; }
+.z-eq i {
+  width: 2px; border-radius: 1px; background: currentColor;
+  transform-origin: bottom;
+  animation: zEq 1s ease-in-out infinite;
+}
+.z-eq i:nth-child(1) { height: 5px; animation-delay: 0s; }
+.z-eq i:nth-child(2) { height: 9px; animation-delay: 0.2s; }
+.z-eq i:nth-child(3) { height: 6px; animation-delay: 0.4s; }
+@keyframes zEq {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+/* seat meter inside the occupancy badge */
+.z-cap-meter { display: inline-flex; align-items: center; gap: 2px; margin-left: 2px; }
+.z-cap-meter i { width: 3.5px; height: 11px; border-radius: 2px; background: var(--surface-3); }
+.z-cap-meter i.on { background: var(--green); }
+
+/* monospace room-code chip */
+.z-code-chip {
+  display: inline-flex; align-items: center; gap: 3px; max-width: 150px;
+  padding: 2px 6px; border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 11px; letter-spacing: 0.02em; color: var(--text-3);
+  white-space: nowrap; overflow: hidden;
+}
+.z-avatar-inline { flex: none; box-shadow: 0 0 0 1px var(--border); }
+
+/* password chip next to protected room names */
+.z-lock-chip {
+  display: inline-flex; align-items: center; gap: 3px; flex: none;
+  height: 18px; padding: 0 7px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.03em; color: var(--text-3);
+}
+
+@media (max-width: 640px) {
+  .z-cap-meter { display: none; }
+}

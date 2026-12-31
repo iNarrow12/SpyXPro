@@ -1,0 +1,26 @@
+{
+  "_comment": "Copy this file to cred.json and fill in real values. Never commit cred.json or the service-account key file. Firebase deploys use `firebase login`; serviceAccountFile is only uploaded as the Cloudflare Worker secret FIREBASE_SERVICE_ACCOUNT for the Android room API.",
+  "firebase": {
+    "projectId": "your-firebase-project-id",
+    "serviceAccountFile": "",
+    "hosting": {
+      "apiKey": "public-web-api-key",
+      "authDomain": "your-firebase-project-id.firebaseapp.com",
+      "storageBucket": "your-firebase-project-id.firebasestorage.app",
+      "messagingSenderId": "000000000000",
+      "appId": "1:000000000000:web:0000000000000000000000"
+    }
+  },
+  "cloudflare": {
+    "accountId": "your-cloudflare-account-id",
+    "apiToken": "least-privilege-cloudflare-api-token",
+    "workerName": "turn-worker",
+    "workerUrl": "https://turn-worker.your-subdomain.workers.dev",
+    "turnKeyId": "your-cloudflare-turn-key-id",
+    "turnKeySecret": "your-cloudflare-turn-key-secret",
+    "kvNamespaceId": "",
+    "firebaseProjectId": "your-firebase-project-id",
+    "allowedOrigins": "https://your-firebase-project-id.web.app,https://your-firebase-project-id.firebaseapp.com",
+    "seedToken": ""
+  }
+}

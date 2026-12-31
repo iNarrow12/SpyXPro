@@ -1,0 +1,40 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.local
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+cred.json
+cred.*.json
+!cred.example.json
+
+# Firebase / Cloudflare local tooling
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebaserc
+cloudflare/turn-worker/.deploy/
+cloudflare/turn-worker/.venv/
+cloudflare/turn-worker/.wrangler/
+.deploy/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+!log.md
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/
+
+secrets/
+
+# Cloudflare Worker local SDK cache
+cloudflare/turn-worker/python_modules/

@@ -1,0 +1,6 @@
+/* Entry sheet for the SpyXPro UI: real rules live in this folder, one file per area.
+   base = theme vars + shared controls · meet = in-room UI · home = Workplace shell. */
+@import "tailwindcss";
+@import "./base.css";
+@import "./meet.css";
+@import "./home.css";
