@@ -579,6 +579,7 @@ class Launcher:
             candidates.append(Path(appdata) / "Python" / version / "Scripts" / "uv.exe")
             candidates.append(Path(appdata) / "Python" / "Scripts" / "uv.exe")
         candidates.append(Path.home() / ".local" / "bin" / "uv")
+        candidates.append(Path.home() / ".local" / "bin" / "uv.exe")
         for candidate in candidates:
             if candidate.is_file():
                 return str(candidate)
