@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { useMdProps, useMdEvent, type MdEl } from "./shared";
+import { loadMaterialWeb } from "@/logic/material-web";
 
 /* md-filled-text-field wrapper — controlled value + error/hint support. */
 export function MdTextField({
@@ -132,6 +133,22 @@ export function MdSelect<T extends string>({
     [label, hint, errorText],
   );
   useMdProps(ref, { value }, [value, options]);
+  // Material Web tracks value sets that happen before upgrade via
+  // lastUserSetValue. A value set before upgrade becomes an own property and
+  // shadows the accessor, so re-apply it after the element upgrades.
+  useEffect(() => {
+    let cancelled = false;
+    void loadMaterialWeb().then(() => {
+      if (cancelled) return;
+      const el = ref.current as (HTMLElement & { value?: string }) | null;
+      if (!el) return;
+      delete (el as { value?: string }).value;
+      el.value = value;
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [value]);
   useMdEvent(ref, "change", (el) => {
     if (typeof el.value === "string") onChange(el.value as T);
   });
