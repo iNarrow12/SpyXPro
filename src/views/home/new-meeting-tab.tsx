@@ -109,7 +109,7 @@ export function NewMeetingTab({
               maxLength={80}
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <MdSelect<"temporary" | "permanent">
                 label="Room type"
                 value={roomType}
@@ -118,8 +118,8 @@ export function NewMeetingTab({
                   clearError("permName");
                 }}
                 options={[
-                  { value: "temporary", label: "Temporary room" },
-                  { value: "permanent", label: "Permanent room" },
+                  { value: "temporary", label: "Temporary room", displayText: "Temporary" },
+                  { value: "permanent", label: "Permanent room", displayText: "Permanent" },
                 ]}
               />
               <MdTextField

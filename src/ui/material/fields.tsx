@@ -113,7 +113,7 @@ export function MdSelect<T extends string>({
 }: {
   label: string;
   value: T;
-  options: { value: T; label: string }[];
+  options: { value: T; label: string; displayText?: string }[];
   onChange: (value: T) => void;
   errorText?: string;
   hint?: string;
@@ -168,6 +168,7 @@ export function MdSelect<T extends string>({
           <md-select-option
             key={option.value}
             value={option.value}
+            display-text={option.displayText ?? option.label}
             selected={option.value === value}
           >
             <span slot="headline">{option.label}</span>
