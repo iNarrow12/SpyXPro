@@ -235,8 +235,8 @@ VITE_FIREBASE_PROJECT_ID=
 VITE_FIREBASE_STORAGE_BUCKET=
 VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
-VITE_TURN_CONFIG_URL=https://turn-worker.inarrow12.workers.dev/turn-credentials
-VITE_API_BASE_URL=https://turn-worker.inarrow12.workers.dev/api/v1
+VITE_TURN_CONFIG_URL=https://turn-worker.your-subdomain.workers.dev/turn-credentials
+VITE_API_BASE_URL=https://turn-worker.your-subdomain.workers.dev/api/v1
 ```
 
 `VITE_API_BASE_URL` is optional: when empty, the client derives `<turn-worker-origin>/api/v1` from `VITE_TURN_CONFIG_URL`.
