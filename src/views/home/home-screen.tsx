@@ -59,7 +59,7 @@ export function HomeScreen() {
   const rooms = useHomeRooms(showToast);
   const {
     permRooms, activeRooms, history, markRoomActive, spinning, updated,
-    manualRefresh, openJoin, joinByValue, copyInviteLink, createMeeting,
+    manualRefresh, openJoin, openOwnedPermanentRoom, joinByValue, copyInviteLink, createMeeting,
     startInstant, deletePermRoom, theme, changeTheme,
   } = rooms;
 
@@ -266,7 +266,7 @@ export function HomeScreen() {
                   rooms={permRooms}
                   onOpen={(p) => {
                     markRoomActive(p.name);
-                    openJoin(p.name, p.name, p.password);
+                    void openOwnedPermanentRoom(p.name, p.password);
                   }}
                   onDelete={(p) => {
                     deletePermRoom(p.name);

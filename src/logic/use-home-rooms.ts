@@ -289,6 +289,7 @@ export function useHomeRooms(toast: (msg: string) => void) {
     updated,
     manualRefresh,
     openJoin,
+    openOwnedPermanentRoom,
     joinByValue,
     copyInviteLink,
     createMeeting,
