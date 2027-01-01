@@ -23,3 +23,11 @@ User reported that the Room type dropdown in New meeting showed empty rows (no T
 - Cause: `@material/web` 2.5.0 `md-select-option` has no `headline` attribute. Its text must be slotted into `slot="headline"`. The wrapper set `headline={option.label}`, so options had no text and the field showed no selected value.
 - Fix: `MdSelect` in `src/ui/material/fields.tsx` now renders `<span slot="headline">{option.label}</span>` inside each option. Added menu color tokens in `src/styles/base.css`.
 - Checks: tsc and build pass. Synced to `opensource/`. Deployed and pushed.
+
+## Fix: Room type select box width overflow (2027-01-01)
+
+User reported that the Room type select box looked broken and spilled past its column.
+
+- Cause: `@material/web` `md-filled-select` has a shadow style `min-width: 210px`. In the 2-column grid, that forced the field wider than its column and over the neighbor.
+- Fix: set `min-width: 0` on `md-filled-select` and `.md-field` in `src/styles/base.css`.
+- Checks: build pass. Synced to `opensource/`. Deployed and pushed.

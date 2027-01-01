@@ -673,6 +673,7 @@ md-icon-button.md-icon-danger:focus {
 /* Filled fields */
 .md-field {
   position: relative;
+  min-width: 0;
   border-radius: 10px;
 }
 .md-field::after {
@@ -702,6 +703,7 @@ md-filled-text-field.on-hero {
 }
 md-filled-select {
   width: 100%;
+  min-width: 0;
   --md-menu-container-color: var(--surface-2);
   --md-menu-item-label-text-color: var(--text);
   --md-filled-select-text-field-container-color: var(--surface);
