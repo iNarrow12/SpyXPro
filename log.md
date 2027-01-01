@@ -15,3 +15,11 @@ User reported that clicking Settings in the avatar menu did not open Settings, a
 - Cause: `.z-topbar` has `z-index: 40`, so its popover menu is trapped in the header stacking context. `.z-scrim` had `z-index: 50` at root, so it sat above the whole header and blocked clicks on the menu. The click hit the scrim, which only closed the menu.
 - Fix: lowered `.z-scrim` to `z-index: 30` in `src/styles/home.css` so the header (40) and its menu are above the scrim, while page content stays below it.
 - Checks: npm run build pass. Synced to `opensource/`. Deployed and pushed.
+
+## Fix: Room type dropdown options not visible (2027-01-01)
+
+User reported that the Room type dropdown in New meeting showed empty rows (no Temporary room / Permanent room options).
+
+- Cause: `@material/web` 2.5.0 `md-select-option` has no `headline` attribute. Its text must be slotted into `slot="headline"`. The wrapper set `headline={option.label}`, so options had no text and the field showed no selected value.
+- Fix: `MdSelect` in `src/ui/material/fields.tsx` now renders `<span slot="headline">{option.label}</span>` inside each option. Added menu color tokens in `src/styles/base.css`.
+- Checks: tsc and build pass. Synced to `opensource/`. Deployed and pushed.

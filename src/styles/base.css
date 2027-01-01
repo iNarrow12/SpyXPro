@@ -702,6 +702,8 @@ md-filled-text-field.on-hero {
 }
 md-filled-select {
   width: 100%;
+  --md-menu-container-color: var(--surface-2);
+  --md-menu-item-label-text-color: var(--text);
   --md-filled-select-text-field-container-color: var(--surface);
   --md-filled-select-text-field-container-shape: 10px;
   --md-filled-select-text-field-active-indicator-height: 0px;
