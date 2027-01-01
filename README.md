@@ -332,7 +332,7 @@ SPYXPRO is an independent project and is not affiliated with or endorsed by Fire
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](https://github.com/iNarrow12/SpyXPro/blob/main/LICENSE.txt).
 
 <div align="center">
 
